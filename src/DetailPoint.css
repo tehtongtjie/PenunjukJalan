@@ -1,0 +1,490 @@
+/* --- RESET & VARIABLES --- */
+:root {
+  --bg-primary: #111827; /* Gray 900 */
+  --bg-secondary: #1f2937; /* Gray 800 */
+  --bg-card: rgba(31, 41, 55, 0.6);
+  --text-main: #f3f4f6; /* Gray 100 */
+  --text-muted: #9ca3af; /* Gray 400 */
+  --text-dark: #111827;
+  --accent-orange: #f59e0b; /* Amber 500 */
+  --border-light: rgba(255, 255, 255, 0.08);
+  --shadow-premium:
+    0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* --- MAIN CONTAINER --- */
+.detail-container {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  min-height: 100vh;
+  padding-bottom: 100px; /* Jarak aman agar tidak tertutup tombol SOS floating */
+  position: relative;
+}
+
+/* --- 1. HERO IMAGE & GRADIENT --- */
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(
+    to top,
+    var(--bg-primary) 0%,
+    rgba(17, 24, 39, 0.7) 50%,
+    transparent 100%
+  );
+}
+
+.difficulty-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* --- CONTENT BODY INTENTATION --- */
+.content-body {
+  padding: 0 20px;
+  margin-top: -20px; /* Menarik konten sedikit naik ke atas hero gradient */
+  position: relative;
+  z-index: 2;
+}
+
+.subtitle {
+  color: var(--accent-orange);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.main-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 24px 0;
+  color: #ffffff;
+}
+
+/* --- 2. DASHBOARD STATISTIK (4 GRID) --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow-premium);
+  backdrop-filter: blur(8px);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-value-small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: monospace;
+  color: #e5e7eb;
+  word-break: break-all;
+}
+
+/* --- 3. ESTIMASI BERJALAN (ETA) --- */
+.eta-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: rgba(59, 130, 246, 0.15); /* Soft Blue Tint */
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.eta-icon {
+  font-size: 1.5rem;
+}
+
+.eta-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #60a5fa; /* Blue 400 */
+}
+
+/* --- 4. RISK ALERT BANNER --- */
+.risk-banner {
+  background-color: rgba(239, 68, 68, 0.15); /* Soft Red Tint */
+  border-left: 4px solid #ef4444;
+  border-top: 1px solid rgba(239, 68, 68, 0.2);
+  border-right: 1px solid rgba(239, 68, 68, 0.2);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 0 12px 12px 0;
+  padding: 14px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #fca5a5;
+}
+
+.risk-title {
+  color: #ef4444;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* --- SECTION TYPOGRAPHY --- */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+  border-left: 3px solid var(--accent-orange);
+  padding-left: 8px;
+}
+
+.section-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #d1d5db;
+  margin: 0;
+}
+
+/* --- 5 & 6. INFO BOX (MATA AIR) --- */
+.info-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-premium);
+}
+
+.info-box-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: #ffffff;
+}
+
+.info-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.info-icon {
+  font-size: 1.25rem;
+  margin-top: 2px;
+}
+
+.info-label {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-right: 6px;
+}
+
+.info-text {
+  font-size: 0.9rem;
+  color: #d1d5db;
+  line-height: 1.5;
+}
+
+/* --- NEW: BIODIVERSITY HORIZONTAL GRID --- */
+.biodiversity-section {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.biodiversity-grid {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 4px 12px 4px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+.biodiversity-grid::-webkit-scrollbar {
+  display: none; /* Hide scrollbar Chrome/Safari */
+}
+
+.biodiversity-card {
+  flex: 0 0 180px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: var(--shadow-premium);
+}
+
+.bio-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 110px;
+}
+
+.bio-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bio-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.bio-badge.flora {
+  background-color: rgba(16, 185, 129, 0.9); /* Emerald Green */
+  color: #ffffff;
+}
+
+.bio-badge.fauna {
+  background-color: rgba(59, 130, 246, 0.9); /* Blue */
+  color: #ffffff;
+}
+
+.bio-info {
+  padding: 8px 10px;
+}
+
+.bio-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+/* --- 7. CHECKLIST INTERAKTIF --- */
+.checklist-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: #ffffff;
+}
+
+.checklist-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.checklist-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-orange); /* Mengubah warna centang standar */
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checklist-text {
+  user-select: none;
+}
+
+/* --- 8. RANGER NOTES --- */
+.ranger-box {
+  background-color: rgba(245, 158, 11, 0.1); /* Soft Orange Tint */
+  border: 1px dashed rgba(245, 158, 11, 0.4);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #fde68a;
+}
+
+.ranger-title {
+  color: var(--accent-orange);
+  margin-right: 4px;
+}
+
+/* --- 9. MAPS NAVIGATION BUTTON --- */
+.maps-btn {
+  display: block;
+  text-align: center;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.1);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.maps-btn:active {
+  transform: scale(0.98);
+  background-color: #e5e7eb;
+}
+
+/* --- NOT FOUND CONTAINER --- */
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+  background-color: var(--bg-primary);
+}
+
+.not-found-container h2 {
+  font-size: 1.5rem;
+  color: #ef4444;
+  margin-bottom: 8px;
+}
+
+.not-found-container p {
+  color: var(--text-muted);
+}
+
+/* --- FOOTER --- */
+.footer-container {
+  text-align: center;
+  border-top: 1px solid var(--border-light);
+  padding-top: 20px;
+  margin-top: 16px;
+}
+
+.footer-margin {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: rgba(156, 163, 175, 0.6);
+  margin: 0;
+}
+
+/* --- 10. STICKY FLOATING SOS BUTTON --- */
+.floating-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px;
+  background: linear-gradient(to top, var(--bg-primary) 70%, transparent 100%);
+  z-index: 10;
+}
+
+.sos-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ef4444; /* Red 500 */
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.4);
+  transition: transform 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sos-btn:active {
+  transform: scale(0.96);
+}
+
+/* --- WEB RESPONSIVENESS (IPAD/DESKTOP OPTIMIZATION) --- */
+@media (min-width: 640px) {
+  .content-body,
+  .floating-container {
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-wrapper {
+    max-width: 550px;
+    margin: 0 auto;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .floating-container {
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    padding-bottom: 24px;
+  }
+}
